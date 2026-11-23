@@ -1,6 +1,10 @@
 {
-  "version": "1.0.1",
-  "apk": "https://hillmade.uk/aether/aether-1.0.1.apk",
+  "version": "1.5.0",
+  "versionCode": 13,
+  "apk": "https://hillmade.uk/aether/aether-1.5.0.apk",
   "page": "https://hillmade.uk/aether",
-  "sha256": "bfb8b6e2ad9ff2e00adea7290927cdebbaa9477c85bd9c679fd859294e4002d0"
+  "sizeBytes": 44095087,
+  "releaseNotes": "# Aether 1.5.0\n\n- When you move to another text box during dictation, Aether keeps the result for you to insert or copy. Private recordings keep their original history setting through recovery and retry.\n- Verbatim keeps the recogniser's wording. Careful checks that words, numbers and amounts stay in order after formatting.\n- Choose the keyboard, bubble or both during setup. You can try a local demo first. The optional English model lets you dictate on Android without a cloud key.\n- The keyboard responds faster to unfamiliar words. Its recording actions have accessible controls, and you can set autocorrect, suggestions and double-space punctuation independently.\n- History shows the original wording where available. You can manage individual results, correct phrases and transfer selected dictionary words and snippets.\n- Windows preview keeps completed text if paste is uncertain. The new Linux preview opens a recording window with an explicit Copy button.",
+  "sha256": "d40b431e058bdd4f9bce195226c6a828eb51e397fdaec2a05ddd5ad5b8b3730c",
+  "certificateSha256": "1e89a4f4e9ffd0092c30b5d0876abdb2aa2e351fcef971b913166512fdc1fd7a"
 }

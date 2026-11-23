@@ -1,4 +1,4 @@
-// Copy drafted by Claude; approved by Jonathan, 17 Oct 2026. Source of truth:
+// Match the privacy policy maintained with the Android release:
 // 03-LifeWithAI/aether/docs/privacy-policy.md (the Aether app links to this page). Keep them in step.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -37,10 +37,10 @@ export default function AetherPrivacyPage() {
       <main id="main" tabIndex={-1} className="ae-main">
         <p className="ae-kicker">Aether · voice dictation for Android</p>
         <h1>Privacy policy</h1>
-        <p className="ae-date">Last updated: 17 October 2026</p>
+        <p className="ae-date">Last updated: 23 November 2026</p>
         <p>
-          Aether is a voice dictation app for Android made by Hillmade (Jonathan Hill, UK). You talk; it
-          writes what you said into the text box you&rsquo;re typing in. This page says exactly what leaves
+          Aether is a voice dictation app for Android made by Hillmade (Jonathan Hill, UK). It
+          puts dictated text into the box where you&rsquo;re typing. This page says exactly what leaves
           your phone, where it goes, and what stays put.
         </p>
 
@@ -48,15 +48,15 @@ export default function AetherPrivacyPage() {
         <ul>
           <li>Aether has no account, no server of its own, no analytics and no adverts.</li>
           <li>
-            When you talk, your recording and a little text around your cursor go to OpenRouter, using an
+            In cloud mode, your recording and a little text around your cursor go to OpenRouter, using an
             OpenRouter key that you create and pay for yourself.
           </li>
-          <li>Everything else stays on your phone, and is left out of backups and phone-to-phone transfers.</li>
+          <li>Cloud dictation also sends dictionary words and can send selected text and sound-alikes. Offline English recognises speech locally.</li>
           <li>Hillmade never receives your recordings, your text or your key.</li>
         </ul>
 
         <h2>What leaves your phone, and where it goes</h2>
-        <p>Each time you talk, Aether sends these to OpenRouter (openrouter.ai), on your own key:</p>
+        <p>When cloud dictation is selected, Aether sends these to OpenRouter (openrouter.ai), on your own key:</p>
         <ul>
           <li>
             <strong>The recording of what you said.</strong> It&rsquo;s sent in pieces while you talk so the
@@ -80,8 +80,7 @@ export default function AetherPrivacyPage() {
           </li>
         </ul>
         <p>
-          If a take is cut short (the keyboard closes or the app stops), Aether keeps the recording on your
-          phone and sends it as soon as there&rsquo;s a signal, so your words aren&rsquo;t lost.
+          Aether can keep one interrupted recording or undelivered result on your phone. A later failed take can replace it. Cloud recordings can retry when the connection returns. Offline recordings remain local.
         </p>
         <p>
           OpenRouter passes the request to the model providers that do the work: by default NVIDIA&rsquo;s
@@ -93,7 +92,8 @@ export default function AetherPrivacyPage() {
           settings.
         </p>
         <p>
-          The only other place Aether contacts is hillmade.uk, and only when you tap{" "}
+          When you choose to download offline English, Aether fetches the model from alphacephei.com. Your recordings, text and key are never sent there. When you verify or use a key, Aether can ask OpenRouter for that key&rsquo;s usage and spending limit.
+          Choosing Test custom model sends a short artificial voice sample to OpenRouter on your key. Aether also contacts hillmade.uk when you tap{" "}
           <strong>Check for updates</strong>: it reads a small file saying which version is the latest. It sends
           nothing about you; as with any web page, hillmade.uk&rsquo;s hosting sees your IP address, as its{" "}
           <Link href="/privacy">privacy page</Link> explains.
@@ -102,18 +102,20 @@ export default function AetherPrivacyPage() {
         <h2>What stays on your phone</h2>
         <ul>
           <li>
-            Your OpenRouter key, stored encrypted with Android&rsquo;s keystore. It is never logged or shown in
-            full.
+            Your saved OpenRouter key, encrypted with Android&rsquo;s keystore. Aether shows the last four characters to help you identify it.
           </li>
           <li>
-            Your history (the last 100 dictations, with the name of the app you dictated into), dictionary,
-            snippets, sound-alikes, corrections and settings.
+            Up to 100 results if History is on, with the destination app. A result can include the original
+            transcript, or the original selected text if you asked for a rewrite. Seven-day counts use the words
+            recognised before a rewrite or snippet expansion.
           </li>
-          <li>A kept take, if one went wrong, so you can retry it.</li>
+          <li>Dictionary, snippets, sound-alikes, corrections, settings and a single saved take for Retry.</li>
         </ul>
         <p>
-          None of this is included in Google backups or in phone-to-phone transfers. Uninstalling Aether
-          deletes all of it. You can also clear History in the hub at any time.
+          Aether excludes its app data from Google backups and phone-to-phone transfers. Uninstalling clears the app&rsquo;s copy.
+          In History you can delete a result, clear all results and counts, or switch off future storage and counts.
+          In Personalise you can export selected dictionary words and snippets. The file is readable text and stays wherever you save it,
+          including after you uninstall Aether.
         </p>
         <p>
           In incognito tabs and other fields that ask keyboards not to learn, Aether&rsquo;s keyboard keeps
@@ -122,7 +124,7 @@ export default function AetherPrivacyPage() {
 
         <h2>Places Aether stays out of</h2>
         <ul>
-          <li>Password boxes: Aether won&rsquo;t listen, read or type there.</li>
+          <li>In password boxes the keyboard offers manual typing only. Dictation is disabled.</li>
           <li>
             Banking, payment and password-manager apps on Aether&rsquo;s list: the keyboard won&rsquo;t dictate
             and the bubble hides.
@@ -130,7 +132,7 @@ export default function AetherPrivacyPage() {
         </ul>
         <p>
           The list covers the main UK banks, payment apps, password managers and authenticators. It can&rsquo;t
-          include every app, so take care with apps it doesn&rsquo;t know.
+          include every app. In Settings, choose Private apps to add another app you want Aether to avoid.
         </p>
 
         <h2>Permissions, and why</h2>
@@ -155,13 +157,14 @@ export default function AetherPrivacyPage() {
             <strong>Display over other apps:</strong> to draw the bubble.
           </li>
           <li>
-            <strong>Notifications:</strong> Android requires one while the bubble is running.
+            <strong>Notifications (optional):</strong> show controls for the bubble and alerts when saved text is ready.
+            The bubble can still run with notifications turned off. Use the hub or Quick Settings to stop it.
           </li>
           <li>
             <strong>Unrestricted battery (optional):</strong> so Android doesn&rsquo;t put the bubble to sleep.
           </li>
           <li>
-            <strong>Internet:</strong> to reach OpenRouter, and hillmade.uk when you check for updates.
+            <strong>Internet:</strong> for cloud dictation, key checks, downloading the optional English model and checking for updates.
           </li>
         </ul>
 
