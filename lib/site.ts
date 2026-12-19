@@ -4,7 +4,7 @@ import { localPreview } from "./preview";
 export const siteUrl = "https://hillmade.uk";
 export const siteName = "Jonathan Hill · A novel in public";
 export const xProfile = "https://x.com/hexakin";
-export const contactEmail = "jonathan.hill@hillmade.uk";
+export const contactEmail = "hillymakes@gmail.com";
 // Set to the Patreon page URL to show "Back the writing" on the home page.
 export const patreonUrl: string | null = null;
 export const lifecycleCopy = {
@@ -75,7 +75,6 @@ export function pageMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      creator: "@hexakin",
       title,
       description,
       images: [absoluteUrl(image)],
