@@ -1,5 +1,5 @@
-// Copy drafted by Claude; approved by Jonathan, 17 Oct 2026 (redesign).
-// Each release: replace the APK in public/aether/, update latest.json, and the version and hash below.
+// The release tool stages the verified APK and its matching manifest together.
+import release from "@/public/aether/latest.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
@@ -15,14 +15,12 @@ const atkinson = Atkinson_Hyperlegible_Next({
   variable: "--font-atkinson",
 });
 
-const version = "1.0.1";
-const apk = `/aether/aether-${version}.apk`;
-const apkSha256 = "bfb8b6e2ad9ff2e00adea7290927cdebbaa9477c85bd9c679fd859294e4002d0";
-const certSha256 = "1e89a4f4e9ffd0092c30b5d0876abdb2aa2e351fcef971b913166512fdc1fd7a";
+const { version, sha256: apkSha256, certificateSha256: certSha256, sizeBytes } = release;
+const apk = new URL(release.apk).pathname;
 
 const title = "Aether · voice dictation for Android · Hillmade";
 const description =
-  "Talk, and clean British English lands in whatever box you're typing in. Aether is a voice keyboard and floating bubble for Android. Bring your own OpenRouter key.";
+  "Dictate on Android with a voice keyboard or floating bubble. Use offline English on your phone, or bring an OpenRouter key for cloud dictation and editing.";
 
 export const metadata: Metadata = {
   ...pageMetadata(title, description, "/aether"),
@@ -52,14 +50,14 @@ export default function AetherPage() {
               Talk, and clean British English lands in whatever box you&rsquo;re typing in.
             </p>
             <p className="ae-sub">
-              A voice keyboard and a floating bubble for Android. No account, no subscription: you bring
-              your own <a href="https://openrouter.ai">OpenRouter</a> key and pay only for what you use.
+              Use the voice keyboard or a floating bubble. Dictate on your phone with the optional offline
+              English model, or bring an <a href="https://openrouter.ai">OpenRouter</a> key for cloud dictation and rewriting.
             </p>
             <p className="ae-actions">
               <a className="ae-btn" href={apk} download>
                 Download Aether {version}
               </a>
-              <span className="ae-small">Free. Android 10 or later. 3.2 MB.</span>
+              <span className="ae-small">Android 10 or later. {(sizeBytes / 1_000_000).toFixed(1)} MB. Build {release.versionCode}.</span>
             </p>
           </div>
           <TakeDemo />
@@ -89,11 +87,11 @@ export default function AetherPage() {
           </section>
 
           <section aria-labelledby="ae-tidy">
-            <h2 id="ae-tidy">It tidies. It doesn&rsquo;t rewrite.</h2>
+            <h2 id="ae-tidy">Choose how Aether writes</h2>
             <div className="ae-section-body">
             <ul className="ae-list">
               <li>
-                <strong>Ums and self-corrections go.</strong> &ldquo;Seven, wait no, half seven&rdquo; comes out
+                <strong>Quick tidies cloud dictation.</strong> &ldquo;Seven, wait no, half seven&rdquo; comes out
                 as half seven.
               </li>
               <li>
@@ -101,29 +99,29 @@ export default function AetherPage() {
                 default.
               </li>
               <li>
-                <strong>Verbatim</strong> when you want every word exactly as you said it.
+                <strong>Verbatim</strong> keeps the words the speech model recognised, including fillers.
               </li>
               <li>
-                <strong>Sound-alikes</strong> for words the speech model mishears in your accent: Aether checks
+                <strong>Cloud sound-alikes</strong> help with words the model mishears in your accent. Aether checks
                 the sentence before it swaps.
               </li>
               <li>
-                <strong>Select text and say what to do with it.</strong> &ldquo;Make this politer.&rdquo;
+                <strong>In cloud mode, select text and say what to change.</strong> Try &ldquo;make this politer&rdquo;.
               </li>
             </ul>
             </div>
           </section>
 
           <section aria-labelledby="ae-kept" className="ae-kept">
-            <h2 id="ae-kept">Nothing lost</h2>
+            <h2 id="ae-kept">Retry a saved recording</h2>
             <div className="ae-section-body">
             <p>
               <span className="ae-retry" aria-hidden="true">
                 ↻
               </span>
-              No signal, a headset that dies mid-sentence, a keyboard that closes on you: Aether keeps the
-              take and offers it back with Retry. It sends the recording again as soon as there&rsquo;s a
-              signal.
+              Aether can keep one failed recording or undelivered result. Retry it from the keyboard,
+              bubble or History. A later failed take can replace it. Cloud recordings can retry when
+              the connection returns.
             </p>
             </div>
           </section>
@@ -140,8 +138,8 @@ export default function AetherPage() {
               </li>
               <li>Open the file. If Android asks, let your browser install apps.</li>
               <li>
-                Open Aether and follow the setup. You&rsquo;ll make an OpenRouter account, add some credit and
-                paste in your key; it takes about five minutes.
+                Open Aether and try the practice example. Choose offline English (a 41 MB download)
+                or enter your OpenRouter key for cloud dictation.
               </li>
               <li>
                 For the bubble only: if Android greys Aether out in Accessibility (&ldquo;Controlled by
@@ -157,9 +155,10 @@ export default function AetherPage() {
             <h2 id="ae-privacy">What leaves your phone</h2>
             <div className="ae-section-body">
             <p>
-              Your recording and a little text around your cursor go to OpenRouter, on your own key. Your
-              history, dictionary and settings stay on your phone, and out of backups. No analytics, no
-              adverts. <Link href="/aether/privacy">Read the privacy policy</Link>.
+              In cloud mode, Aether sends your voice, a little text around the cursor and dictionary words
+              to OpenRouter. A selected passage is sent when you ask for a rewrite. Audio is sent while
+              you speak, so cancelling can happen after part of a recording has been sent. Offline
+              English processes speech on your phone. History stays on your phone and is excluded from backups. <Link href="/aether/privacy">Read the privacy policy</Link>.
             </p>
             </div>
           </section>
@@ -167,6 +166,14 @@ export default function AetherPage() {
           <section aria-labelledby="ae-check" className="ae-check">
             <h2 id="ae-check">Check the download</h2>
             <div className="ae-section-body">
+            <details>
+              <summary>What changed in {version}</summary>
+              <ul>
+                {release.releaseNotes.split("\n").filter(line => line.startsWith("- ")).map(line => (
+                  <li key={line}>{line.slice(2)}</li>
+                ))}
+              </ul>
+            </details>
             <p className="ae-small">
               APK SHA-256: <code>{apkSha256}</code>
               <br />
