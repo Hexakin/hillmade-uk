@@ -1,347 +1,275 @@
-import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Anton, Work_Sans } from "next/font/google";
-import { siteUrl } from "@/lib/site";
-import { HeroCinemaStage } from "@/components/hillmade/HeroCinemaStage";
-import { HeroProofStage } from "@/components/hillmade/HeroProofStage";
-import { MotionObserver } from "@/components/hillmade/MotionObserver";
-import { ScopeComposer } from "@/components/hillmade/ScopeComposer";
-import { ScreeningDesk } from "@/components/hillmade/ScreeningDesk";
-import "./b2b.css";
-
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-anton",
-  display: "swap",
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  variable: "--font-work-sans",
-  display: "swap",
-});
-
-const title = "Hillmade · Short B2B Help Films & Onboarding Audits";
-const description =
-  "One UK founder with an AI production stack turning confusing software steps into tested 48-second silent and 4K narrated help videos. Flat fee, five business days, zero calls.";
+import type { Metadata } from "next";
+import { SiteNav } from "@/components/shopify/SiteNav";
+import { SiteFooter } from "@/components/shopify/SiteFooter";
+import { SampleGallery } from "@/components/shopify/SampleGallery";
+import { PricingSection } from "@/components/shopify/PricingSection";
+import { InstallCta } from "@/components/shopify/InstallCta";
+import { JsonLdScript } from "@/components/shopify/JsonLdScript";
+import {
+  APP_IMAGES,
+  APP_NAME,
+  CORE_FEATURES,
+  HOME_FAQS,
+  PRICING,
+  SHOPIFY_APP_URL,
+  SUNSET_DATE,
+  buildJsonLdGraph,
+  faqSchema,
+  organizationSchema,
+  shopifyPageMetadata,
+  softwareAppSchema,
+  websiteSchema,
+} from "@/lib/shopify-data";
 
 export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: `${siteUrl}/`,
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/`,
-    siteName: "Hillmade",
-    locale: "en_GB",
-    type: "website",
-    images: [
-      {
-        url: `${siteUrl}/samples/stills/hero-cinema-studio.jpg`,
-        width: 1920,
-        height: 1080,
-        alt: "Hillmade grading monitor showing a tested 48-second help film",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [`${siteUrl}/samples/stills/hero-cinema-studio.jpg`],
+  ...shopifyPageMetadata({
+    title: "Hillmade · Flat-Rate Shopify Apps | FlatRate VAT Invoices",
+    description:
+      "Flat-rate, privacy-first Shopify apps built in the UK. Create compliant UK HMRC & EU VAT PDF invoices, credit notes, and packing slips with unlimited orders for $9 USD/month.",
+    path: "/",
+  }),
+  title: {
+    absolute: "Hillmade · Flat-Rate Shopify Apps | FlatRate VAT Invoices",
   },
 };
 
-const mailtoGeneral =
-  "mailto:hillymakes@gmail.com?subject=Commission%20a%20Hillmade%20help%20film";
-
-const marqueeTerms = [
-  "Tested workflows",
-  "4K narrated masters",
-  "Muted docs cuts",
-  "Five business days",
-  "Flat UK fee",
-  "Zero calls",
-];
+const RESOURCE_CARDS = [
+  {
+    badge: "Flagship App",
+    badgeClass: "hm-badge hm-badge-emerald",
+    title: "FlatRate VAT Invoices",
+    description:
+      "Full feature overview, real PDF previews, 6 EU languages, zero-PII architecture, and honest v1.0 scope.",
+    href: "/flatrate-vat-invoices",
+    cta: "Explore app →",
+  },
+  {
+    badge: "Free Tool",
+    badgeClass: "hm-badge hm-badge-emerald",
+    title: "UK & EU VAT Rule Checker",
+    description:
+      "Instant client-side checker for invoice titles, Reverse Charge notices, GBP equivalents, and mandatory fields.",
+    href: "/tools/vat-invoice-checker",
+    cta: "Launch tool →",
+  },
+  {
+    badge: "Urgent Guide",
+    badgeClass: "hm-badge hm-badge-amber",
+    title: "Legacy Order Printer Sunset",
+    description: `Shopify retires legacy Order Printer on ${SUNSET_DATE}. See the 3-step zero-code migration checklist.`,
+    href: "/guides/shopify-legacy-order-printer-migration",
+    cta: "Read guide →",
+  },
+  {
+    badge: "Compliance Guide",
+    badgeClass: "hm-badge hm-badge-slate",
+    title: "UK & EU VAT Invoice Rules",
+    description:
+      "HMRC mandatory fields, 0%/5%/20% multi-rate summaries, post-Brexit exports, NI (XI) rules, and credit notes.",
+    href: "/guides/shopify-uk-eu-vat-invoice-requirements",
+    cta: "Read guide →",
+  },
+  {
+    badge: "Comparison",
+    badgeClass: "hm-badge hm-badge-slate",
+    title: "Order Printer Pro Alternative",
+    description:
+      "Side-by-side comparison of order caps, flat pricing, Unicode fonts, and zero-code setup.",
+    href: "/compare/order-printer-pro-alternative",
+    cta: "Compare →",
+  },
+  {
+    badge: "Comparison",
+    badgeClass: "hm-badge hm-badge-slate",
+    title: "Sufio Alternative",
+    description:
+      "Honest breakdown of where Sufio fits best (e.g. Peppol e-invoicing) vs FlatRate at $9 USD/mo unlimited.",
+    href: "/compare/sufio-alternative",
+    cta: "Compare →",
+  },
+] as const;
 
 export default function HomePage() {
+  const jsonLd = buildJsonLdGraph(
+    organizationSchema(),
+    websiteSchema(),
+    softwareAppSchema(),
+    faqSchema(HOME_FAQS),
+  );
+
   return (
-    <div className={`hm ${anton.variable} ${workSans.variable}`}>
-      <MotionObserver />
+    <div className="hm-site">
+      <JsonLdScript data={jsonLd} />
+      <SiteNav />
 
-      <a className="hm-skip" href="#main">
-        Skip to content
-      </a>
-
-      <header className="hm-nav">
-        <div className="hm-wrap hm-nav-inner">
-          <a href="#top" className="hm-wordmark">
-            Hillmade
-          </a>
-          <nav className="hm-nav-links" aria-label="Primary">
-            <a href="#films">Samples</a>
-            <a href="#process">Process</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#studio">Studio</a>
-          </nav>
-        </div>
-      </header>
-
-      <main id="main" tabIndex={-1}>
-        <section className="hm-hero" id="top">
-          <div className="hm-wrap hm-hero-poster">
-            <h1>Short help films. Fewer tickets.</h1>
-
-            <div className="hm-hero-bar">
-              <p className="hm-hero-lead">
-                Tested 48-second silent and 4K narrated help videos from one UK founder. Five days, flat fee.
+      <main id="main" className="hm-main">
+        {/* Hero */}
+        <section className="hm-hero">
+          <div className="hm-container hm-hero-grid">
+            <div>
+              <span className="hm-eyebrow">Hillmade · UK Shopify App Studio</span>
+              <h1 className="hm-h1">
+                Compliant UK &amp; EU VAT invoices for Shopify. One flat price.
+              </h1>
+              <p className="hm-lead">
+                {APP_NAME} generates HMRC-ready VAT PDF invoices, sequential credit notes, and packing slips with zero coding and unlimited orders for{" "}
+                <strong>${PRICING.monthlyUsd} USD/month</strong> or{" "}
+                <strong>${PRICING.annualUsd} USD/year</strong>. Zero automatic order-tier upgrades.
               </p>
-              <div className="hm-hero-actions">
-                <a className="hm-btn hm-btn-chalk" href={mailtoGeneral}>
-                  Book a film
+
+              <div className="hm-btn-row">
+                <a
+                  href={SHOPIFY_APP_URL}
+                  className="hm-btn hm-btn-primary"
+                  rel="noopener noreferrer"
+                >
+                  Install on Shopify App Store
                 </a>
-                <a className="hm-hero-link" href="#pricing">
-                  See pricing <span aria-hidden="true">↓</span>
-                </a>
+                <Link
+                  href="/tools/vat-invoice-checker"
+                  className="hm-btn hm-btn-secondary"
+                >
+                  Try Free VAT Rule Checker
+                </Link>
               </div>
+
+              <ul className="hm-trust-row">
+                <li>
+                  <span className="hm-dot" aria-hidden="true" />
+                  {PRICING.trialDays}-day free trial
+                </li>
+                <li>
+                  <span className="hm-dot" aria-hidden="true" />
+                  Unlimited orders
+                </li>
+                <li>
+                  <span className="hm-dot" aria-hidden="true" />
+                  Zero customer PII stored at rest
+                </li>
+              </ul>
             </div>
 
-            <HeroCinemaStage />
+            <div className="hm-hero-media">
+              <Image
+                src={APP_IMAGES.feature.src}
+                alt={APP_IMAGES.feature.alt}
+                width={APP_IMAGES.feature.width}
+                height={APP_IMAGES.feature.height}
+                priority
+                sizes="(max-width: 959px) 100vw, 48vw"
+                style={{ width: "100%", height: "auto" }}
+              />
+            </div>
           </div>
         </section>
 
-        <section className="hm-showcase" id="films">
-          <div className="hm-wrap">
-            <div className="hm-section-intro">
-              <h2 data-reveal>
-                Screen both cuts.
-                <br />
-                Jump to any frame.
-              </h2>
-              <p data-reveal className="hm-reveal-delay-1">
-                Switch straight between the muted docs cut and the 4K narrated edition, or click any real frame below to inspect how each beat solves the ticket.
-              </p>
+        {/* Urgent Jan 6, 2027 Sunset Strip */}
+        <section className="hm-sunset-strip" aria-label="Shopify legacy Order Printer sunset notice">
+          <div className="hm-container hm-sunset-inner">
+            <div className="hm-sunset-copy">
+              <span className="hm-badge hm-badge-amber">Important deadline</span>
+              <span>
+                <strong>Shopify retires legacy Order Printer on {SUNSET_DATE}.</strong> Switch to ready-made VAT templates without rewriting Liquid.
+              </span>
             </div>
-            <div data-reveal className="hm-reveal-delay-2">
-              <ScreeningDesk />
-            </div>
-          </div>
-        </section>
-
-        <section className="hm-verbs" id="process" aria-label="How Hillmade works">
-          <article className="hm-verb-panel">
-            <div className="hm-verb-copy">
-              <h2 className="hm-verb-word" data-reveal>
-                Send.
-              </h2>
-              <p className="hm-verb-text" data-reveal>
-                Email one stuck help article, docs page, or new-user signup link. Written scope and exact delivery date come back by email.
-              </p>
-            </div>
-            <div className="hm-verb-media" data-reveal>
-              <img
-                src="/samples/stills/hero-blank-clean.jpg"
-                alt="Sculpted console model displaying a blank grey screen at the start of the test"
-                width={720}
-                height={820}
-                loading="lazy"
-              />
-            </div>
-          </article>
-
-          <article className="hm-verb-panel hm-verb-panel-alt">
-            <div className="hm-verb-copy">
-              <h2 className="hm-verb-word" data-reveal>
-                Test.
-              </h2>
-              <p className="hm-verb-text" data-reveal>
-                I walk the real workflow as a genuine beginner and verify every cause — drag across to compare a stripped STL mesh against the restored GLB textures.
-              </p>
-            </div>
-            <div className="hm-verb-compare" data-reveal>
-              <HeroProofStage />
-            </div>
-          </article>
-
-          <article className="hm-verb-panel">
-            <div className="hm-verb-copy">
-              <h2 className="hm-verb-word" data-reveal>
-                Ship.
-              </h2>
-              <p className="hm-verb-text" data-reveal>
-                You receive crisp silent 1080p or 4K narrated masters, SRT captions, and support-ready wording ready to embed straight inside your docs.
-              </p>
-            </div>
-            <div className="hm-verb-media hm-verb-media-dark" data-reveal>
-              <img
-                src="/samples/stills/plate-05-import.jpg"
-                alt="Blender File Import glTF 2.0 menu highlighted cleanly"
-                width={1016}
-                height={1080}
-                loading="lazy"
-              />
-            </div>
-          </article>
-        </section>
-
-        <section className="hm-paper-band">
-          <div className="hm-wrap hm-paper-grid">
-            <div className="hm-paper-copy">
-              <h2 data-reveal>
-                One page ready
-                <br />
-                for your team.
-              </h2>
-              <p data-reveal>
-                No sprawling decks or mystery retainers. Every buyer receives a plain-English scope sheet with the test note, support reply text, licensing terms, and exact delivery date upfront.
-              </p>
-              <a
-                className="hm-btn hm-btn-dark"
-                href="/samples/Hillmade-Help-Film.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-reveal
-              >
-                Open offer sheet PDF
-              </a>
-            </div>
-            <a
-              href="/samples/Hillmade-Help-Film.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hm-paper-plate"
-              data-reveal
-              aria-label="Open full 1-page Hillmade sample offer sheet PDF"
+            <Link
+              href="/guides/shopify-legacy-order-printer-migration"
+              className="hm-link"
+              style={{ whiteSpace: "nowrap", color: "#92400e", textDecorationColor: "#d97706" }}
             >
-              <img
-                src="/samples/stills/offer-sheet-plate.png"
-                alt="Preview of the 1-page Hillmade Help Film offer sheet comparing GLB Solid view, Material Preview, and STL output"
-                width={1488}
-                height={2105}
-                loading="lazy"
-              />
-            </a>
+              Read the migration guide →
+            </Link>
           </div>
         </section>
 
-        <section className="hm-marquee-band" aria-label="Production standards">
-          <div className="hm-marquee-track" aria-hidden="true">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="hm-marquee-line">
-                {marqueeTerms.map((term) => (
-                  <span key={`${dup}-${term}`} className="hm-marquee-line" style={{ paddingRight: 0, gap: "2.5rem" }}>
-                    <span>{term}</span>
-                    <span className="hm-marquee-dot" />
+        {/* Feature Grid */}
+        <section className="hm-section" id="features">
+          <div className="hm-container">
+            <div className="hm-section-head">
+              <span className="hm-eyebrow">Built for UK &amp; EU merchants</span>
+              <h2 className="hm-h2">Everything you need for clean VAT invoicing — nothing bloated</h2>
+              <p className="hm-body">
+                No per-order surcharges, no fragile Liquid templates, and no customer database copies sitting on third-party servers.
+              </p>
+            </div>
+
+            <div className="hm-grid-3">
+              {CORE_FEATURES.map((feature) => (
+                <article key={feature.title} className="hm-card">
+                  <h3 className="hm-h3">{feature.title}</h3>
+                  <p className="hm-body hm-muted" style={{ fontSize: "0.95rem" }}>
+                    {feature.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Real PDF Samples */}
+        <SampleGallery />
+
+        {/* Pricing */}
+        <PricingSection />
+
+        {/* Free Tools & Resources */}
+        <section className="hm-section hm-section-alt" id="resources">
+          <div className="hm-container">
+            <div className="hm-section-head">
+              <span className="hm-eyebrow">Free tools &amp; guides</span>
+              <h2 className="hm-h2">Practical VAT compliance resources for Shopify stores</h2>
+              <p className="hm-body">
+                Bookmark our interactive rule checker, prepare for the {SUNSET_DATE} Order Printer sunset, or compare invoice apps side by side.
+              </p>
+            </div>
+
+            <div className="hm-grid-3">
+              {RESOURCE_CARDS.map((card) => (
+                <Link key={card.href} href={card.href} className="hm-card hm-card-link">
+                  <div>
+                    <span className={card.badgeClass}>{card.badge}</span>
+                  </div>
+                  <h3 className="hm-h3" style={{ marginTop: 4 }}>
+                    {card.title}
+                  </h3>
+                  <p className="hm-small" style={{ flexGrow: 1, margin: 0 }}>
+                    {card.description}
+                  </p>
+                  <span className="hm-small" style={{ color: "var(--hm-accent)", fontWeight: 700, marginTop: 6 }}>
+                    {card.cta}
                   </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </section>
-        <div className="hm-marquee-caption-band">
-          <div className="hm-wrap">
-            <p className="hm-marquee-caption">
-              Built async in the UK for software founders, docs teams, and developer tools that want fewer repeat support tickets without hiring a video agency.
-            </p>
-          </div>
-        </div>
-
-        <section className="hm-pricing" id="pricing">
-          <div className="hm-wrap">
-            <div className="hm-section-intro">
-              <h2 data-reveal>
-                Pick the tier.
-                <br />
-                See the date.
-              </h2>
-              <p data-reveal>
-                Every option is a flat fee with a 50% deposit to lock the slot and 50% due only after you sign off the finished files.
-              </p>
-            </div>
-            <div data-reveal>
-              <ScopeComposer />
+                </Link>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="hm-studio" id="studio">
-          <div className="hm-wrap hm-studio-grid">
-            <figure className="hm-studio-plate" data-reveal>
-              <img
-                src="/samples/stills/plate-02-pie.jpg"
-                alt="Close-up frame of the Blender shading pie menu revealing Material Preview"
-                width={1016}
-                height={1080}
-                loading="lazy"
-              />
-            </figure>
-            <div className="hm-studio-copy">
-              <h2 data-reveal>
-                One UK founder.
-                <br />
-                Zero agency drag.
-              </h2>
-              <p data-reveal>
-                Hillmade is Jonathan Hill directing modern AI production tools paired with real hands-on product testing. No account managers, no discovery calls, and no five-figure retainers for a single 48-second answer.
-              </p>
-              <p data-reveal>
-                Every frame is checked for readability, calm pacing, and flicker safety so new users see the exact click that solves their problem on the first watch.
-              </p>
-              <div className="hm-studio-facts" data-reveal>
-                <div>
-                  <p className="hm-fact-num">48s</p>
-                  <p className="hm-fact-label">Average runtime to solve one question</p>
-                </div>
-                <div>
-                  <p className="hm-fact-num">4K</p>
-                  <p className="hm-fact-label">3840×2160 master on Pro films</p>
-                </div>
-                <div>
-                  <p className="hm-fact-num">5 days</p>
-                  <p className="hm-fact-label">Written brief to delivered files</p>
-                </div>
-              </div>
+        {/* FAQ */}
+        <section className="hm-section" id="faq">
+          <div className="hm-container-narrow">
+            <div className="hm-section-head">
+              <h2 className="hm-h2">Frequently asked questions</h2>
+              <p className="hm-body">Straight answers on pricing, privacy, email delivery, and v1.0 scope.</p>
+            </div>
+
+            <div className="hm-faq-list">
+              {HOME_FAQS.map((item) => (
+                <details key={item.question} className="hm-faq-item">
+                  <summary>{item.question}</summary>
+                  <div className="hm-faq-answer">{item.answer}</div>
+                </details>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* Final CTA */}
+        <InstallCta />
       </main>
 
-      <footer className="hm-footer">
-        <div className="hm-wrap">
-          <div className="hm-footer-top">
-            <div className="hm-footer-invite">
-              <h2 data-reveal>
-                Send one
-                <br />
-                stuck URL.
-              </h2>
-              <a className="hm-btn hm-btn-dark" href={mailtoGeneral}>
-                Email hillymakes@gmail.com
-              </a>
-            </div>
-            <div className="hm-footer-links">
-              <a href={mailtoGeneral}>hillymakes@gmail.com</a>
-              <a href="#films">Screening desk</a>
-              <a href="#pricing">Flat-fee pricing</a>
-              <a href="/samples/Hillmade-Help-Film.pdf" target="_blank" rel="noopener noreferrer">
-                Offer sheet PDF
-              </a>
-            </div>
-          </div>
-
-          <div className="hm-footer-legal">
-            <p>© 2026 Jonathan Hill · Hillmade (United Kingdom · Async only)</p>
-            <Link href="/privacy">Privacy</Link>
-          </div>
-        </div>
-        <p className="hm-footer-monument" aria-hidden="true">
-          Hillmade
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

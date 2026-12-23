@@ -1,14 +1,13 @@
 import type { ArchiveEntry, Book, Chapter } from "./content";
-import { absoluteUrl, contactEmail, siteName, siteUrl, xProfile } from "./site";
+import { absoluteUrl, contactEmail, siteName, siteUrl } from "./site";
 
 const person = {
   "@type": "Person",
-  "@id": `${siteUrl}/#author`,
+  "@id": `${siteUrl}/#founder`,
   name: "Jonathan Hill",
   url: absoluteUrl("/about"),
   email: contactEmail,
-  sameAs: [xProfile],
-  jobTitle: "Writer",
+  jobTitle: "Founder",
 } as const;
 
 export function homeStructuredData(book: Book) {
@@ -22,8 +21,8 @@ export function homeStructuredData(book: Book) {
         book.premise ||
         "A novel written in public: draft chapters and a writing notebook.",
       inLanguage: "en-GB",
-      publisher: { "@id": `${siteUrl}/#author` },
-      author: { "@id": `${siteUrl}/#author` },
+      publisher: { "@id": `${siteUrl}/#founder` },
+      author: { "@id": `${siteUrl}/#founder` },
     },
     person,
   ];
@@ -36,7 +35,7 @@ export function homeStructuredData(book: Book) {
       description: book.premise || book.status,
       inLanguage: "en-GB",
       bookFormat: "https://schema.org/EBook",
-      author: { "@id": `${siteUrl}/#author` },
+      author: { "@id": `${siteUrl}/#founder` },
       creativeWorkStatus: book.phase === "released" ? "Published" : "Draft",
       isAccessibleForFree: true,
     });

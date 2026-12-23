@@ -1,15 +1,21 @@
 import type { MetadataRoute } from "next";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Jonathan Hill · A novel in public",
-    short_name: "Jonathan Hill",
+    name: "Hillmade · Flat-Rate Shopify Apps",
+    short_name: "Hillmade",
     description:
-      "We Ruined Ourselves: a novel written in public. Draft chapters and a writing notebook.",
+      "Flat-rate, privacy-first Shopify apps built in the UK. Home of FlatRate VAT Invoices.",
     start_url: "/",
     display: "standalone",
-    background_color: "#191a18",
-    theme_color: "#191a18",
+    background_color: "#f8fafc",
+    theme_color: "#0f766e",
     icons: [
+      {
+        src: "/images/flatrate-vat-invoices/app-icon-1200.png",
+        sizes: "1200x1200",
+        type: "image/png",
+      },
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },
     ],

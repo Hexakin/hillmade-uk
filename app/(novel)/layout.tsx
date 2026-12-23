@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-// The novel's pages share the header and footer. The hub at "/" has its own
-// chrome, so this lives in a route group rather than the root layout.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
+
+// Legacy route group chrome kept non-indexable so search engines focus on the Shopify studio.
 export default function NovelLayout({
   children,
 }: {

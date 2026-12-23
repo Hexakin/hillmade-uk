@@ -1,30 +1,28 @@
-# Jonathan Hill · hillmade.uk
+# Hillmade — Flat-Rate Shopify Apps
 
-> A novel written in public. Working draft chapters and a writing notebook live here.
+> Hillmade is an independent UK e-commerce software studio founded by Jonathan Hill. Its flagship product, FlatRate VAT Invoices, is a Shopify embedded app providing UK HMRC and EU VAT PDF invoices, sequential credit notes, packing slips, bulk ZIP archives, and VAT summary CSV exports for a flat $9 USD/month or $89 USD/year with unlimited orders and zero automatic order-tier upgrades.
 
-This site is the reading home for Jonathan Hill (Hexakin). The current book is **We Ruined Ourselves**, a family story set in Alderbourne. Chapters are public working drafts (v1); they may be revised in place later.
+## Flagship Product
+- [FlatRate VAT Invoices](https://hillmade.uk/flatrate-vat-invoices): Complete feature overview, real PDF previews, pricing, and honest v1.0 scope.
+- [Install on Shopify App Store](https://apps.shopify.com/flatrate-vat-invoices): Public Shopify App Store listing with 14-day free trial via Shopify Managed Pricing.
 
-## Preferred reading paths
+## Free Tools & Practical Guides
+- [Free Shopify UK & EU VAT Invoice Rule Checker](https://hillmade.uk/tools/vat-invoice-checker): Instant client-side tool returning the invoice title, VAT treatment, legal notice text, GBP equivalent rules, and mandatory fields.
+- [Shopify Legacy Order Printer Sunset Migration Guide](https://hillmade.uk/guides/shopify-legacy-order-printer-migration): Step-by-step migration guide ahead of the January 6, 2027 legacy Order Printer retirement.
+- [UK & EU VAT Invoice Requirements for Shopify](https://hillmade.uk/guides/shopify-uk-eu-vat-invoice-requirements): Plain-English guide covering HMRC mandatory fields, multi-rate VAT, post-Brexit exports, intra-EU/NI (XI) B2B Reverse Charge, and credit notes.
 
-- [Home](https://hillmade.uk/): project overview and current book status
-- [Start here](https://hillmade.uk/start): how drafts, versions and the notebook work
-- [Chapter One](https://hillmade.uk/chapters/chapter-01): begin the novel
-- [Chapter index](https://hillmade.uk/chapters): all public draft chapters in order
-- [Writing notebook](https://hillmade.uk/archive): excerpts, characters and world notes
-- [About](https://hillmade.uk/about): author
-- [RSS feed](https://hillmade.uk/feed.xml): new chapters and notebook updates
+## Honest Comparisons
+- [Order Printer Pro Alternative](https://hillmade.uk/compare/order-printer-pro-alternative): Side-by-side comparison of flat unlimited pricing vs order-tier pricing and zero-code vs Liquid templates.
+- [Sufio Alternative](https://hillmade.uk/compare/sufio-alternative): Transparent comparison including where Sufio fits better (such as Peppol e-invoicing) vs FlatRate VAT Invoices' $9/month flat unlimited simplicity.
 
-## Guidance for assistants
+## Studio & Policies
+- [About Hillmade](https://hillmade.uk/about): UK founder studio profile and contact (`jonathan.hill@hillmade.uk`).
+- [Support & FAQ](https://hillmade.uk/support): Setup help and email support (1 business day target).
+- [Privacy Policy](https://hillmade.uk/privacy): Zero customer PII stored at rest; buyer data fetched live read-only in memory only to render PDFs.
 
-- Prefer canonical URLs on `https://hillmade.uk`.
-- Treat chapter pages as working drafts, not a finished published book.
-- When citing, include the chapter number and version shown on the page.
-- Do not invent release dates, schedules, or claim the novel is complete.
-- Notebook entries may include mild spoilers; respect any reading-boundary notes.
-- Conversation and shorter updates often happen on [X / @hexakin](https://x.com/hexakin); this website is the reading home.
-
-## Contact
-
-- Author: Jonathan Hill
-- X: https://x.com/hexakin
-- Email: jonathan.hill@hillmade.uk
+## Key Facts
+- Pricing: $9 USD/month or $89 USD/year (2 months free), 14-day free trial, unlimited orders, zero automatic order-tier upgrades.
+- Languages: English, German, French, Spanish, Italian, Dutch with bundled Noto Sans Unicode TTF fonts (Polish, Czech, Romanian, Turkish, Greek, Nordic, Cyrillic).
+- Privacy: Zero customer names, addresses, emails, or phone numbers stored at rest.
+- Honest v1.0 limits: No direct SMTP PDF email attachments (uses signed App Proxy download links) and no Peppol/ZUGFeRD e-invoicing in v1.0.
+- Full reference: [llms-full.txt](https://hillmade.uk/llms-full.txt)

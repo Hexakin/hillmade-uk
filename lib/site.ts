@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { localPreview } from "./preview";
 
 export const siteUrl = "https://hillmade.uk";
-export const siteName = "Jonathan Hill · A novel in public";
-export const xProfile = "https://x.com/hexakin";
-export const contactEmail = "hillymakes@gmail.com";
+export const siteName = "Hillmade · Flat-Rate Shopify Apps";
+export const xProfile = "https://hillmade.uk";
+export const contactEmail = "jonathan.hill@hillmade.uk";
 // Set to the Patreon page URL to show "Back the writing" on the home page.
 export const patreonUrl: string | null = null;
 export const lifecycleCopy = {

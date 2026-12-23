@@ -1,31 +1,40 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { SiteNav } from "@/components/shopify/SiteNav";
+import { SiteFooter } from "@/components/shopify/SiteFooter";
+
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false, follow: false },
 };
-// Unmatched URLs render outside the (novel) route group, so the header and
-// footer are added here directly.
+
 export default function NotFound() {
   return (
-    <>
-      <SiteHeader />
-      <main id="main" tabIndex={-1} className="missing shell">
-        <p className="meta">404 / A loose page</p>
-        <h1>This page isn&apos;t here.</h1>
-        <p>The notebook is still open. You can find your place below.</p>
-        <Link className="button-paper" href="/start">
-          Start at the beginning <span aria-hidden="true">↗</span>
-        </Link>
-        <p>
-          <Link className="text-link" href="/archive">
-            Return to the writing archive <span aria-hidden="true">↗</span>
-          </Link>
-        </p>
+    <div className="hm-site">
+      <SiteNav />
+      <main id="main" className="hm-main">
+        <section className="hm-hero-compact" style={{ minHeight: "60vh", display: "flex", alignItems: "center" }}>
+          <div className="hm-container-narrow">
+            <span className="hm-eyebrow">404 · Not Found</span>
+            <h1 className="hm-h1-page">This page could not be found.</h1>
+            <p className="hm-lead">
+              The link may have moved or been typed incorrectly. Jump back to Hillmade or explore FlatRate VAT Invoices and our free VAT rule checker below.
+            </p>
+            <div className="hm-btn-row">
+              <Link href="/" className="hm-btn hm-btn-primary">
+                Go to homepage
+              </Link>
+              <Link href="/flatrate-vat-invoices" className="hm-btn hm-btn-secondary">
+                FlatRate VAT Invoices
+              </Link>
+              <Link href="/tools/vat-invoice-checker" className="hm-btn hm-btn-secondary">
+                Free VAT Rule Checker
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }
