@@ -10,9 +10,11 @@ import { JsonLdScript } from "@/components/shopify/JsonLdScript";
 import {
   APP_IMAGES,
   APP_NAME,
+  APP_STORE_IS_LIVE,
   CORE_FEATURES,
   HOME_FAQS,
   PRICING,
+  PRIMARY_CTA_LABEL,
   SHOPIFY_APP_URL,
   SUNSET_DATE,
   buildJsonLdGraph,
@@ -123,9 +125,9 @@ export default function HomePage() {
                 <a
                   href={SHOPIFY_APP_URL}
                   className="hm-btn hm-btn-primary"
-                  rel="noopener noreferrer"
+                  {...(APP_STORE_IS_LIVE ? { rel: "noopener noreferrer" } : {})}
                 >
-                  Install on Shopify App Store
+                  {PRIMARY_CTA_LABEL}
                 </a>
                 <Link
                   href="/tools/vat-invoice-checker"

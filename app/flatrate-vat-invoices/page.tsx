@@ -9,9 +9,12 @@ import { SiteNav } from "@/components/shopify/SiteNav";
 import {
   APP_IMAGES,
   APP_NAME,
+  APP_STORE_IS_LIVE,
+  CONTACT_EMAIL,
   CORE_FEATURES,
   HONEST_V1_LIMITS,
   PRICING,
+  PRIMARY_CTA_LABEL,
   SHOPIFY_APP_URL,
   SUNSET_DATE,
   breadcrumbSchema,
@@ -136,11 +139,10 @@ export default function FlatRateVatInvoicesPage() {
                 <div className="hm-btn-row">
                   <a
                     href={SHOPIFY_APP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="hm-btn hm-btn-primary"
+                    {...(APP_STORE_IS_LIVE ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
-                    Install on Shopify App Store
+                    {PRIMARY_CTA_LABEL}
                   </a>
                   <Link href="/tools/vat-invoice-checker" className="hm-btn hm-btn-secondary">
                     Try Free VAT Rule Checker
@@ -193,6 +195,85 @@ export default function FlatRateVatInvoicesPage() {
                 className="hm-btn hm-btn-secondary hm-btn-sm"
               >
                 Read migration guide →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="hm-section" id="samples">
+          <div className="hm-container">
+            <div className="hm-section-head">
+              <span className="hm-eyebrow">Real PDF Samples</span>
+              <h2 className="hm-h2">Download real HMRC &amp; EU sample PDFs</h2>
+              <p className="hm-body">
+                {APP_STORE_IS_LIVE
+                  ? "Inspect real output generated directly by FlatRate VAT Invoices before starting your 14-day free trial."
+                  : "Currently in Shopify App Store review — 1-click install goes live once approved. Download real sample PDFs below or email for a sample VAT summary CSV."}
+              </p>
+            </div>
+
+            <div className="hm-grid-3">
+              <article className="hm-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14 }}>
+                <div>
+                  <h3 className="hm-h3">UK Multi-Rate VAT Invoice</h3>
+                  <p className="hm-body hm-muted">
+                    Combined 0% and 20% HMRC VAT breakdown table, sequential numbering, and clean A4 layout.
+                  </p>
+                </div>
+                <a
+                  href="/samples/flatrate-vat-invoices/invoice-modern-uk-multirate.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hm-btn hm-btn-secondary hm-btn-sm"
+                >
+                  Open UK VAT PDF ↗
+                </a>
+              </article>
+
+              <article className="hm-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14 }}>
+                <div>
+                  <h3 className="hm-h3">EU German Invoice + Unicode</h3>
+                  <p className="hm-body hm-muted">
+                    German labels with Polish diacritics rendered via bundled Noto Sans fonts and clean VAT summary.
+                  </p>
+                </div>
+                <a
+                  href="/samples/flatrate-vat-invoices/invoice-de-unicode-letter.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hm-btn hm-btn-secondary hm-btn-sm"
+                >
+                  Open EU Invoice PDF ↗
+                </a>
+              </article>
+
+              <article className="hm-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14 }}>
+                <div>
+                  <h3 className="hm-h3">Sequential Credit Note (CN-1001)</h3>
+                  <p className="hm-body hm-muted">
+                    Separate refund Credit Note cross-referencing the original VAT invoice number with negative VAT totals.
+                  </p>
+                </div>
+                <a
+                  href="/samples/flatrate-vat-invoices/credit-note-uk-refund.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hm-btn hm-btn-secondary hm-btn-sm"
+                >
+                  Open Credit Note PDF ↗
+                </a>
+              </article>
+            </div>
+
+            <div className="hm-btn-row" style={{ marginTop: 22 }}>
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("FlatRate VAT Invoices - Sample CSV & Launch Notice")}`}
+                className="hm-btn hm-btn-primary"
+              >
+                Email Jonathan for a sample CSV &amp; launch ping
+              </a>
+              <Link href="/tools/vat-invoice-checker" className="hm-btn hm-btn-secondary">
+                Try Free VAT Rule Checker
               </Link>
             </div>
           </div>

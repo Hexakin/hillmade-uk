@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { APP_NAME, PRICING, SHOPIFY_APP_URL } from "@/lib/shopify-data";
+import {
+  APP_NAME,
+  APP_STORE_IS_LIVE,
+  CONTACT_EMAIL,
+  PRICING,
+  PRIMARY_CTA_LABEL,
+  SHOPIFY_APP_URL,
+} from "@/lib/shopify-data";
 
 export interface InstallCtaProps {
   heading?: string;
@@ -11,8 +18,10 @@ export interface InstallCtaProps {
 
 export function InstallCta({
   heading = `Try ${APP_NAME} free for ${PRICING.trialDays} days`,
-  body = `Flat $${PRICING.monthlyUsd} USD/month or $${PRICING.annualUsd} USD/year (${PRICING.annualSavingsLabel}). Unlimited orders, zero automatic tier upgrades, and zero customer PII stored at rest.`,
-  primaryLabel = "Install on Shopify App Store",
+  body = APP_STORE_IS_LIVE
+    ? `Flat $${PRICING.monthlyUsd} USD/month or $${PRICING.annualUsd} USD/year (${PRICING.annualSavingsLabel}). Unlimited orders, zero automatic tier upgrades, and zero customer PII stored at rest.`
+    : `Currently in Shopify App Store review — download real sample PDFs or email ${CONTACT_EMAIL} for early access and a sample CSV. Flat $${PRICING.monthlyUsd} USD/month or $${PRICING.annualUsd} USD/year once live.`,
+  primaryLabel = PRIMARY_CTA_LABEL,
   secondaryLabel = "Try Free VAT Rule Checker",
   secondaryHref = "/tools/vat-invoice-checker",
 }: InstallCtaProps) {
@@ -28,7 +37,7 @@ export function InstallCta({
             <a
               href={SHOPIFY_APP_URL}
               className="hm-btn hm-cta-btn-light"
-              rel="noopener noreferrer"
+              {...(APP_STORE_IS_LIVE ? { rel: "noopener noreferrer" } : {})}
             >
               {primaryLabel}
             </a>

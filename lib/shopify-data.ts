@@ -5,7 +5,15 @@ export const STUDIO_NAME = "Hillmade";
 export const STUDIO_TAGLINE = "Flat-rate Shopify apps built in the UK";
 export const APP_NAME = "FlatRate VAT Invoices";
 export const APP_HANDLE = "flatrate-vat-invoices";
-export const SHOPIFY_APP_URL = `https://apps.shopify.com/${APP_HANDLE}`;
+export const APP_STORE_IS_LIVE = false;
+export const SHOPIFY_APP_LISTING_URL = `https://apps.shopify.com/${APP_HANDLE}`;
+export const SHOPIFY_APP_URL = APP_STORE_IS_LIVE
+  ? SHOPIFY_APP_LISTING_URL
+  : "/flatrate-vat-invoices#samples";
+export const PRIMARY_CTA_LABEL = APP_STORE_IS_LIVE
+  ? "Install on Shopify App Store"
+  : "View Sample PDFs & Early Access";
+export const NAV_CTA_LABEL = APP_STORE_IS_LIVE ? "Install App" : "Sample PDFs";
 export const APP_DOMAIN_URL = "https://invoices.hillmade.uk";
 export const APP_SUPPORT_URL = `${APP_DOMAIN_URL}/support`;
 export const APP_PRIVACY_URL = `${APP_DOMAIN_URL}/privacy`;
@@ -28,7 +36,7 @@ export const PRICING = {
     "UK HMRC multi-rate VAT, GB export & EU B2B Reverse Charge notices",
     "Sequential Credit Notes (CN-1001) for partial or full refunds",
     "6 EU languages with bundled Noto Sans Unicode TTF fonts",
-    "Bank / IBAN details, Net 7 / 14 / 30 terms, A4 & US Letter",
+    "Custom branding, logo upload, A4 & US Letter paper sizes",
     "Packing slips, Bulk ZIP export, Excel-safe VAT Summary CSV & signed email links",
   ],
 } as const;
@@ -62,9 +70,9 @@ export const APP_IMAGES = {
   },
   screenshotEuUnicode: {
     src: "/images/flatrate-vat-invoices/app-store-screenshot-2-eu-unicode.png",
-    alt: "German EU invoice PDF with Polish diacritics, IBAN, and Net 30",
+    alt: "German EU invoice PDF with Polish diacritics and VAT summary",
     caption: "EU languages & Unicode fonts",
-    detail: "German labels paired with Polish diacritics rendered cleanly via bundled Noto Sans TTF fonts, plus IBAN and Net 30 payment terms.",
+    detail: "German labels paired with Polish diacritics rendered cleanly via bundled Noto Sans TTF fonts and clean multi-rate VAT totals.",
     width: 1600,
     height: 900,
   },
@@ -132,7 +140,11 @@ export const FOOTER_COLUMNS = [
       { label: "FlatRate VAT Invoices", href: "/flatrate-vat-invoices" },
       { label: "Free VAT Rule Checker", href: "/tools/vat-invoice-checker" },
       { label: "Support & FAQ", href: "/support" },
-      { label: "Install on Shopify", href: SHOPIFY_APP_URL, external: true },
+      {
+        label: APP_STORE_IS_LIVE ? "Install on Shopify" : "Sample PDFs & Early Access",
+        href: SHOPIFY_APP_URL,
+        external: APP_STORE_IS_LIVE,
+      },
     ],
   },
   {
@@ -308,7 +320,7 @@ export function softwareAppSchema() {
     applicationSubCategory: "Invoicing & VAT Compliance",
     operatingSystem: "Web (Shopify Admin Embedded App)",
     url: shopifyUrl("/flatrate-vat-invoices"),
-    installUrl: SHOPIFY_APP_URL,
+    installUrl: APP_STORE_IS_LIVE ? SHOPIFY_APP_LISTING_URL : shopifyUrl("/flatrate-vat-invoices#samples"),
     image: shopifyUrl(APP_IMAGES.feature.src),
     screenshot: SAMPLE_SCREENSHOTS.map((shot) => shopifyUrl(shot.src)),
     description:
@@ -323,7 +335,7 @@ export function softwareAppSchema() {
         price: "9.00",
         priceCurrency: "USD",
         description: "Unlimited orders, 14-day free trial, zero automatic tier upgrades.",
-        url: SHOPIFY_APP_URL,
+        url: APP_STORE_IS_LIVE ? SHOPIFY_APP_LISTING_URL : shopifyUrl("/flatrate-vat-invoices#samples"),
       },
       {
         "@type": "Offer",
@@ -331,7 +343,7 @@ export function softwareAppSchema() {
         price: "89.00",
         priceCurrency: "USD",
         description: "Unlimited orders billed annually (2 months free), 14-day free trial.",
-        url: SHOPIFY_APP_URL,
+        url: APP_STORE_IS_LIVE ? SHOPIFY_APP_LISTING_URL : shopifyUrl("/flatrate-vat-invoices#samples"),
       },
     ],
   };

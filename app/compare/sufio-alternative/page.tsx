@@ -6,7 +6,9 @@ import { SiteFooter } from "@/components/shopify/SiteFooter";
 import { SiteNav } from "@/components/shopify/SiteNav";
 import {
   APP_NAME,
+  APP_STORE_IS_LIVE,
   PRICING,
+  PRIMARY_CTA_LABEL,
   SHOPIFY_APP_URL,
   breadcrumbSchema,
   buildJsonLdGraph,
@@ -88,11 +90,10 @@ export default function SufioAlternativePage() {
             <div className="hm-btn-row">
               <a
                 href={SHOPIFY_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="hm-btn hm-btn-primary"
+                {...(APP_STORE_IS_LIVE ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                Try {APP_NAME} Free for {PRICING.trialDays} Days
+                {APP_STORE_IS_LIVE ? `Try ${APP_NAME} Free for ${PRICING.trialDays} Days` : PRIMARY_CTA_LABEL}
               </a>
               <Link href="/flatrate-vat-invoices" className="hm-btn hm-btn-secondary">
                 View Product Overview

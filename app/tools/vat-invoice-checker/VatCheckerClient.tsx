@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { APP_NAME, PRICING, SHOPIFY_APP_URL } from "@/lib/shopify-data";
+import { APP_NAME, APP_STORE_IS_LIVE, PRICING, PRIMARY_CTA_LABEL, SHOPIFY_APP_URL } from "@/lib/shopify-data";
 
 type SellerLocation = "GB" | "XI" | "EU";
 type VatRegistered = "yes" | "no";
@@ -855,11 +855,10 @@ export default function VatCheckerClient() {
             <div className="hm-btn-row">
               <a
                 href={SHOPIFY_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="hm-btn hm-btn-primary hm-btn-sm"
+                {...(APP_STORE_IS_LIVE ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                Try free for {PRICING.trialDays} days
+                {APP_STORE_IS_LIVE ? `Try free for ${PRICING.trialDays} days` : PRIMARY_CTA_LABEL}
               </a>
               <Link href="/flatrate-vat-invoices" className="hm-btn hm-btn-secondary hm-btn-sm">
                 See sample PDFs

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import {
+  APP_STORE_IS_LIVE,
+  CONTACT_EMAIL,
   HONEST_V1_LIMITS,
   PRICING,
+  PRIMARY_CTA_LABEL,
   SHOPIFY_APP_URL,
 } from "@/lib/shopify-data";
 
@@ -44,14 +47,23 @@ export function PricingSection({
               <a
                 href={SHOPIFY_APP_URL}
                 className="hm-btn hm-btn-primary"
-                rel="noopener noreferrer"
+                {...(APP_STORE_IS_LIVE ? { rel: "noopener noreferrer" } : {})}
               >
-                Start {PRICING.trialDays}-day free trial
+                {APP_STORE_IS_LIVE ? `Start ${PRICING.trialDays}-day free trial` : PRIMARY_CTA_LABEL}
               </a>
               <Link href="/flatrate-vat-invoices" className="hm-btn hm-btn-secondary">
                 See full features
               </Link>
             </div>
+            {!APP_STORE_IS_LIVE && (
+              <p className="hm-small" style={{ marginTop: 12 }}>
+                Currently in Shopify App Store review — download real sample PDFs or email{" "}
+                <a className="hm-link" href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
+                </a>{" "}
+                for early access and a sample CSV.
+              </p>
+            )}
           </div>
 
           <ul className="hm-checklist">

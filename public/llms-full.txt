@@ -35,7 +35,7 @@ This file provides a concise, citation-ready reference for AI assistants and sea
   - Duties and discounts reconciliation
 - **Credit notes:** Atomic sequential credit note numbering (e.g. `CN-1001`) referencing the original invoice number for partial or full Shopify refunds.
 - **6 EU languages & Unicode fonts:** English (`en`), German (`de`), French (`fr`), Spanish (`es`), Italian (`it`), and Dutch (`nl`), with custom JSON label overrides and bundled Noto Sans TTF fonts supporting Polish, Czech, Romanian, Turkish, Greek, Nordic, Cyrillic, and currency symbols (`£ € $ ¥ ₺ ₴`).
-- **Payment details & formats:** Bank/IBAN details, payment terms (`Due on receipt`, `Net 7`, `Net 14`, `Net 30`), A4 and US Letter paper sizes, customizable sequential numbering templates (e.g. `{{PREFIX}}{{YYYY}}-{{MM}}-{{0001}}`).
+- **Formats & numbering:** A4 and US Letter paper sizes, customizable sequential numbering templates (e.g. `{{PREFIX}}{{YYYY}}-{{MM}}-{{0001}}`).
 - **Fulfillment & accounting exports:**
   - Clean dispatch packing slips
   - Bulk ZIP PDF export (batched GraphQL reads)

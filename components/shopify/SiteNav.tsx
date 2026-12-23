@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { NAV_LINKS, SHOPIFY_APP_URL, STUDIO_NAME } from "@/lib/shopify-data";
+import {
+  APP_STORE_IS_LIVE,
+  NAV_CTA_LABEL,
+  NAV_LINKS,
+  PRIMARY_CTA_LABEL,
+  SHOPIFY_APP_URL,
+  STUDIO_NAME,
+} from "@/lib/shopify-data";
 
 export function SiteNav() {
   return (
@@ -28,9 +35,9 @@ export function SiteNav() {
           <a
             href={SHOPIFY_APP_URL}
             className="hm-btn hm-btn-primary hm-btn-sm"
-            rel="noopener noreferrer"
+            {...(APP_STORE_IS_LIVE ? { rel: "noopener noreferrer" } : {})}
           >
-            Install App
+            {NAV_CTA_LABEL}
           </a>
 
           <details className="hm-mobile-menu">
@@ -47,8 +54,11 @@ export function SiteNav() {
                   {item.label}
                 </Link>
               ))}
-              <a href={SHOPIFY_APP_URL} rel="noopener noreferrer">
-                Install on Shopify App Store ↗
+              <a
+                href={SHOPIFY_APP_URL}
+                {...(APP_STORE_IS_LIVE ? { rel: "noopener noreferrer" } : {})}
+              >
+                {PRIMARY_CTA_LABEL}
               </a>
             </nav>
           </details>
