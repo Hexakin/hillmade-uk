@@ -139,6 +139,8 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "FlatRate VAT Invoices", href: "/flatrate-vat-invoices" },
       { label: "Free VAT Rule Checker", href: "/tools/vat-invoice-checker" },
+      { label: "Cost Calculator", href: "/tools/shopify-invoice-app-cost-calculator" },
+      { label: "For Accountants", href: "/for-accountants" },
       { label: "Support & FAQ", href: "/support" },
       {
         label: APP_STORE_IS_LIVE ? "Install on Shopify" : "Sample PDFs & Early Access",
@@ -152,6 +154,9 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "Legacy Order Printer Sunset", href: "/guides/shopify-legacy-order-printer-migration" },
       { label: "UK & EU VAT Requirements", href: "/guides/shopify-uk-eu-vat-invoice-requirements" },
+      { label: "Credit Notes & Refunds", href: "/guides/shopify-credit-notes-refunds-uk-eu" },
+      { label: "Bulk Downloads & VAT CSV", href: "/guides/shopify-bulk-download-vat-invoices" },
+      { label: "EU B2B Reverse Charge", href: "/guides/shopify-b2b-eu-reverse-charge-invoices" },
     ],
   },
   {
@@ -159,6 +164,9 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "vs Order Printer Pro", href: "/compare/order-printer-pro-alternative" },
       { label: "vs Sufio", href: "/compare/sufio-alternative" },
+      { label: "vs Shopify Native VAT", href: "/compare/shopify-native-vat-invoices" },
+      { label: "vs Vify", href: "/compare/vify-alternative" },
+      { label: "vs Fordeer", href: "/compare/fordeer-alternative" },
     ],
   },
   {
@@ -208,10 +216,18 @@ export const SHOPIFY_ROUTES = [
   { path: "/", priority: 1, changeFrequency: "weekly" as const },
   { path: "/flatrate-vat-invoices", priority: 0.95, changeFrequency: "weekly" as const },
   { path: "/tools/vat-invoice-checker", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/tools/shopify-invoice-app-cost-calculator", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/for-accountants", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/guides/shopify-legacy-order-printer-migration", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/guides/shopify-uk-eu-vat-invoice-requirements", priority: 0.85, changeFrequency: "monthly" as const },
+  { path: "/guides/shopify-credit-notes-refunds-uk-eu", priority: 0.85, changeFrequency: "monthly" as const },
+  { path: "/guides/shopify-bulk-download-vat-invoices", priority: 0.85, changeFrequency: "monthly" as const },
+  { path: "/guides/shopify-b2b-eu-reverse-charge-invoices", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/compare/order-printer-pro-alternative", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/compare/sufio-alternative", priority: 0.85, changeFrequency: "monthly" as const },
+  { path: "/compare/shopify-native-vat-invoices", priority: 0.85, changeFrequency: "monthly" as const },
+  { path: "/compare/vify-alternative", priority: 0.85, changeFrequency: "monthly" as const },
+  { path: "/compare/fordeer-alternative", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/support", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/privacy", priority: 0.4, changeFrequency: "yearly" as const },

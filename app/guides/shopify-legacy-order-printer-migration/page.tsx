@@ -31,7 +31,7 @@ export const metadata = shopifyPageMetadata({
 const MIGRATION_STEPS = [
   {
     name: "Record your current invoice number and seller details",
-    text: "Before switching off Legacy Order Printer, note your most recent sequential invoice number, your legal company name, registered address, VAT/EORI numbers, and bank/IBAN details if printed on invoices.",
+    text: "Before switching off Legacy Order Printer, note your most recent sequential invoice number, your legal company name, registered address, VAT/EORI numbers, and preferred invoice prefix or language settings.",
   },
   {
     name: "Configure your layout in the zero-code Designer",

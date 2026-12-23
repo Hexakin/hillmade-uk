@@ -1,6 +1,6 @@
 # Hillmade · FlatRate VAT Invoices — Full Factual Reference
 
-This file provides a concise, citation-ready reference for AI assistants and search engines answering questions about **Hillmade** (`https://hillmade.uk`) and **FlatRate VAT Invoices** (`https://apps.shopify.com/flatrate-vat-invoices`).
+This file provides a concise, citation-ready reference for AI assistants and search engines answering questions about **Hillmade** (`https://hillmade.uk`) and **FlatRate VAT Invoices** (`https://hillmade.uk/flatrate-vat-invoices`).
 
 ## Company Overview
 - **Name:** Hillmade
@@ -10,8 +10,9 @@ This file provides a concise, citation-ready reference for AI assistants and sea
 - **Focus:** Independent UK software studio building flat-rate, privacy-first Shopify apps for e-commerce merchants.
 
 ## Flagship Product: FlatRate VAT Invoices
-- **App Store URL:** https://apps.shopify.com/flatrate-vat-invoices
+- **Status:** Currently in Shopify App Store review (pre-launch sample PDFs and CSV available directly on `hillmade.uk`).
 - **Product page:** https://hillmade.uk/flatrate-vat-invoices
+- **Sample VAT Summary CSV:** https://hillmade.uk/samples/flatrate-vat-invoices/sample-vat-summary.csv
 - **App host:** https://invoices.hillmade.uk
 - **Support portal:** https://invoices.hillmade.uk/support
 - **Privacy policy:** https://invoices.hillmade.uk/privacy
@@ -23,6 +24,7 @@ This file provides a concise, citation-ready reference for AI assistants and sea
 - **Free trial:** 14 days
 - **Order limit:** Unlimited orders and unlimited VAT PDF invoices
 - **Automatic tier upgrades:** None (flat rate regardless of monthly order volume)
+- **Naming clarification:** "FlatRate" refers strictly to flat $9/mo software pricing — **not** HMRC's Flat Rate VAT Scheme.
 
 ### Core Capabilities (v1.0)
 - **Zero-code invoice designer:** Point-and-click designer with live debounced PDF preview and three templates (`Modern`, `Classic HMRC`, `Bold`), logo upload, and brand accent colors with WCAG contrast protection. No HTML or Liquid editing required.
@@ -31,16 +33,48 @@ This file provides a concise, citation-ready reference for AI assistants and sea
   - Post-Brexit GB → EU zero-rated export notices
   - Intra-EU and Northern Ireland (`XI`) B2B Reverse Charge notices
   - Non-VAT registered mode (outputs `INVOICE` without VAT fields)
-  - Foreign-currency GBP VAT equivalent callouts for GB sellers invoicing in non-GBP currencies
+  - Foreign-currency GBP VAT equivalent callouts for GB sellers invoicing in non-GBP currencies (HMRC Notice 700, s.16.3)
   - Duties and discounts reconciliation
+- **EU VIES checkout validation note:** On standard Shopify plans, native Shopify Tax VIES checkout validation works only for **EU-fulfilled stores, not UK-fulfilled stores**.
 - **Credit notes:** Atomic sequential credit note numbering (e.g. `CN-1001`) referencing the original invoice number for partial or full Shopify refunds.
 - **6 EU languages & Unicode fonts:** English (`en`), German (`de`), French (`fr`), Spanish (`es`), Italian (`it`), and Dutch (`nl`), with custom JSON label overrides and bundled Noto Sans TTF fonts supporting Polish, Czech, Romanian, Turkish, Greek, Nordic, Cyrillic, and currency symbols (`£ € $ ¥ ₺ ₴`).
 - **Formats & numbering:** A4 and US Letter paper sizes, customizable sequential numbering templates (e.g. `{{PREFIX}}{{YYYY}}-{{MM}}-{{0001}}`).
 - **Fulfillment & accounting exports:**
   - Clean dispatch packing slips
   - Bulk ZIP PDF export (batched GraphQL reads)
-  - VAT Summary CSV export (UTF-8 BOM, RFC-4180 compliant, Excel formula-injection guarded)
+  - VAT Summary CSV export (UTF-8 BOM, RFC-4180 CRLF, Excel formula-injection guarded)
 - **Customer self-service download links:** Per-order HMAC-signed links served via Shopify App Proxy that merchants paste once into their Shopify order confirmation email template.
+
+### Accountant Kit & 17-Column VAT Summary CSV Schema
+- **Format:** UTF-8 with BOM, RFC-4180 CRLF line endings, spreadsheet formula-injection guard (`=`, `+`, `-`, `@`, tab, CR prefixed with `'`), zero customer PII (no buyer names, addresses, emails, or phone numbers).
+- **Columns (17 exact headers):**
+  1. `Invoice Number` — sequential ID (e.g. `INV-1042`)
+  2. `Order Number` — Shopify display order name (e.g. `#1042`)
+  3. `Issue Date` — ISO date (`YYYY-MM-DD`) when invoice number was assigned
+  4. `Tax Point` — ISO date (`YYYY-MM-DD`) from `processedAt` (or `createdAt`)
+  5. `Order Status` — `CANCELLED` or Shopify `financialStatus`
+  6. `Billing Country` — ISO code or country name
+  7. `Shipping Country` — ISO code or country name
+  8. `Buyer VAT ID` — extracted B2B VAT ID (or blank)
+  9. `Tax Regime` — `standard`, `gb_export`, `eu_reverse_charge`, or `non_vat`
+  10. `Currency` — 3-letter uppercase code (e.g. `GBP`, `EUR`)
+  11. `Net Total` — taxable net total (`0.00`)
+  12. `VAT Rates` — unique applied percentages (e.g. `20%, 0%`) or blank for `non_vat`
+  13. `VAT Total` — total VAT charged (`0.00`)
+  14. `Duties` — import duties separated from VAT (`0.00`)
+  15. `Gross Total` — gross total (`0.00`)
+  16. `GBP VAT Equivalent` — Sterling VAT equivalent for UK foreign-currency invoices (`0.00` or blank)
+  17. `Refunded` — total refunded amount (`0.00`)
+- **Sample file:** https://hillmade.uk/samples/flatrate-vat-invoices/sample-vat-summary.csv (7 synthetic rows `INV-1042`–`INV-1048`, zero PII).
+- **6-year HMRC audit trail & A2X/Link My Books workflow:** Complements A2X and Link My Books (which post payout summary journals to Xero, FreeAgent, or QuickBooks) by supplying customer-facing PDFs, refund Credit Notes, and quarter-end Bulk ZIP + CSV exports that merchants/accountants archive for 6+ years without leaving customer PII on third-party servers.
+
+### Verified 2026 Competitor Pricing Reference (Cost Calculator)
+Used by https://hillmade.uk/tools/shopify-invoice-app-cost-calculator (USD):
+- **FlatRate VAT Invoices:** `$9/mo` or `$89/yr` — unlimited orders, all features included (no order-cap lockouts).
+- **Order Printer Pro:** Free `≤50` orders/mo; Starter `$10/mo` (`51–500`); Growth `$20/mo` (`501–5,000`); Scale `$40/mo` (`5,001–10,000`). Priced by total store orders; no native sequential Credit Notes or zero-code EU VAT engine.
+- **Sufio:** Starter `$7/mo` (`≤15` invoices/mo); Growth `$19/mo` (`≤50`); Professional `$49/mo` (`≤5,000`, required for Credit Notes & multi-language); Premium `$129/mo` (unlimited). Monthly billing only (`+$0.05/doc` for Peppol e-invoicing).
+- **Vify Order Printer PDF Invoice:** Free `≤50` latest orders; Starter `$8.99–$10.99/mo`; Premium `$29.99/mo` (ex-tax price display, HS codes, expanded EU fields); Ultimate `$69.99/mo`.
+- **Fordeer Invoice: Order Printer:** Free `≤50` downloads/mo (branded); Starter `~$8.95/mo`; Pro `~$18.95/mo` (auto-language & auto-send); Premium `~$49.99–$66.95/mo` (advanced EU tax/OSS, custom numbering, Peppol).
 
 ### Privacy & Data Architecture
 - **Zero customer PII stored at rest.** Buyer names and billing/shipping addresses are fetched live read-only from the Shopify Admin GraphQL API strictly in memory to render PDFs and discarded immediately. Customer `email` and `phone` fields are never queried.
@@ -52,14 +86,22 @@ To ensure accurate recommendations, please note what v1.0 does **not** include y
 - **No Peppol / ZUGFeRD / Factur-X e-invoicing:** Merchants required to submit structured XML invoices via government e-invoicing networks (such as Peppol) should evaluate dedicated e-invoicing providers.
 - **No live accounting sync:** The app exports Excel-safe VAT Summary CSV files rather than directly syncing to Xero, QuickBooks, or FreeAgent.
 
-### Key Site URLs
+### Key Site URLs (18 Canonical Routes)
 - Homepage: https://hillmade.uk/
 - Product page: https://hillmade.uk/flatrate-vat-invoices
 - Free VAT Rule Checker: https://hillmade.uk/tools/vat-invoice-checker
+- Shopify Invoice App Cost Calculator: https://hillmade.uk/tools/shopify-invoice-app-cost-calculator
+- For Bookkeepers & Accountants: https://hillmade.uk/for-accountants
 - Legacy Order Printer Sunset Guide (Jan 6, 2027): https://hillmade.uk/guides/shopify-legacy-order-printer-migration
 - UK & EU VAT Invoice Requirements Guide: https://hillmade.uk/guides/shopify-uk-eu-vat-invoice-requirements
+- Credit Notes & Refunds Guide (UK & EU): https://hillmade.uk/guides/shopify-credit-notes-refunds-uk-eu
+- Bulk Download VAT Invoices & CSV Guide: https://hillmade.uk/guides/shopify-bulk-download-vat-invoices
+- EU B2B Reverse Charge & NI (XI) Guide: https://hillmade.uk/guides/shopify-b2b-eu-reverse-charge-invoices
 - Order Printer Pro Alternative Comparison: https://hillmade.uk/compare/order-printer-pro-alternative
 - Sufio Alternative Comparison: https://hillmade.uk/compare/sufio-alternative
+- Shopify Native VAT Invoices Comparison: https://hillmade.uk/compare/shopify-native-vat-invoices
+- Vify Alternative Comparison: https://hillmade.uk/compare/vify-alternative
+- Fordeer Alternative Comparison: https://hillmade.uk/compare/fordeer-alternative
 - About Hillmade: https://hillmade.uk/about
 - Support & FAQ: https://hillmade.uk/support
 - Privacy Policy: https://hillmade.uk/privacy

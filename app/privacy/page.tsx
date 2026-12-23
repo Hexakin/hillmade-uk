@@ -87,8 +87,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Merchant branding &amp; configuration:</strong> company name, business
-                address, VAT/EORI/company registration numbers, optional logo, colours, bank
-                details, payment terms, language, paper size, and template preferences.
+                address, VAT/EORI/company registration numbers, optional logo, colours, language,
+                paper size, and template preferences.
               </li>
               <li>
                 <strong>Sequential numbering records:</strong> mappings of{" "}

@@ -42,7 +42,7 @@ const SUFIO_FAQS = [
   {
     question: "Does FlatRate VAT Invoices include Credit Notes and multi-language on the $9/mo plan?",
     answer:
-      "Yes. Sequential Credit Notes (CN-1001) for partial and full refunds, all 6 EU languages (English, German, French, Spanish, Italian, Dutch) with bundled Noto Sans Unicode fonts, Bank/IBAN details, Net 7/14/30 payment terms, Bulk ZIP export, and VAT Summary CSV export are all included on the single flat plan.",
+      "Yes. Sequential Credit Notes (CN-1001) for partial and full refunds, all 6 EU languages (English, German, French, Spanish, Italian, Dutch) with bundled Noto Sans Unicode fonts, HMRC & EU VAT compliance notices, Bulk ZIP export, and Excel-safe VAT Summary CSV export are all included on the single flat plan.",
   },
   {
     question: "Can I get a Peppol / ZUGFeRD invoice from FlatRate VAT Invoices?",
@@ -219,7 +219,7 @@ export default function SufioAlternativePage() {
                   </tr>
                   <tr>
                     <td>
-                      <strong>Bank / IBAN &amp; Net 7/14/30 terms</strong>
+                      <strong>Sequential Credit Notes for refunds</strong>
                     </td>
                     <td>Unlocked on Professional ($49/mo+)</td>
                     <td className="hm-table-yes hm-table-highlight">Included</td>
@@ -276,7 +276,7 @@ export default function SufioAlternativePage() {
                 <h3 className="hm-h3">Sufio Professional: $588/yr</h3>
                 <p className="hm-small">
                   $49/month (up to 5,000 invoices/month). Unlocks refund Credit Notes,
-                  multi-language, B2B payment terms, and EU VAT ID validation.
+                  multi-language, EU B2B invoices, and EU VAT ID validation.
                 </p>
               </article>
               <article className="hm-card" style={{ borderColor: "#0f766e", background: "#f0fdfa" }}>
@@ -286,7 +286,7 @@ export default function SufioAlternativePage() {
                 <h3 className="hm-h3">{APP_NAME}: $89/yr</h3>
                 <p className="hm-small">
                   $9/month or $89/year with unlimited orders, sequential Credit Notes, 6 EU
-                  languages + Noto Sans Unicode, Bank/IBAN, and Net terms included.
+                  languages + Noto Sans Unicode fonts, Bulk ZIP, and VAT Summary CSV included.
                 </p>
               </article>
             </div>
@@ -310,7 +310,7 @@ export default function SufioAlternativePage() {
                     flat $9 USD/mo or $89 USD/yr.
                   </li>
                   <li>
-                    6 EU languages, bundled Unicode fonts, Bank/IBAN, Net 7/14/30 terms, Bulk
+                    6 EU languages, bundled Noto Sans Unicode fonts, HMRC/EU VAT rules, Bulk
                     ZIP, and VAT Summary CSV with zero feature gating.
                   </li>
                   <li>

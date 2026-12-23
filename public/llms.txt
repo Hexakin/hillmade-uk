@@ -1,19 +1,29 @@
 # Hillmade — Flat-Rate Shopify Apps
 
-> Hillmade is an independent UK e-commerce software studio founded by Jonathan Hill. Its flagship product, FlatRate VAT Invoices, is a Shopify embedded app providing UK HMRC and EU VAT PDF invoices, sequential credit notes, packing slips, bulk ZIP archives, and VAT summary CSV exports for a flat $9 USD/month or $89 USD/year with unlimited orders and zero automatic order-tier upgrades.
+> Hillmade is an independent UK e-commerce software studio founded by Jonathan Hill. Its flagship product, FlatRate VAT Invoices, is a Shopify embedded app providing UK HMRC and EU VAT PDF invoices, sequential credit notes, packing slips, bulk ZIP archives, and Excel-safe VAT summary CSV exports for a flat $9 USD/month or $89 USD/year with unlimited orders and zero automatic order-tier upgrades.
 
-## Flagship Product
-- [FlatRate VAT Invoices](https://hillmade.uk/flatrate-vat-invoices): Complete feature overview, real PDF previews, pricing, and honest v1.0 scope.
-- [Install on Shopify App Store](https://apps.shopify.com/flatrate-vat-invoices): Public Shopify App Store listing with 14-day free trial via Shopify Managed Pricing.
+## Flagship Product & Samples
+- [FlatRate VAT Invoices](https://hillmade.uk/flatrate-vat-invoices): Complete feature overview, real PDF previews, sample CSV download, pricing, and honest v1.0 scope (Shopify App Store listing currently in review).
+- [Sample VAT Summary CSV](https://hillmade.uk/samples/flatrate-vat-invoices/sample-vat-summary.csv): Real 17-column Excel-safe CSV (UTF-8 BOM, RFC-4180 CRLF, zero customer PII) covering UK multi-rate VAT, GB-to-EU exports, intra-EU B2B Reverse Charge, GBP VAT equivalents, and partial refunds.
+- [For Bookkeepers & Accountants](https://hillmade.uk/for-accountants): Sample PDFs, full 17-column CSV schema, Xero/FreeAgent/QuickBooks/A2X/Link My Books workflow notes, 6-year HMRC audit trail posture, and FRS clarification.
 
-## Free Tools & Practical Guides
+## Free Interactive Tools
 - [Free Shopify UK & EU VAT Invoice Rule Checker](https://hillmade.uk/tools/vat-invoice-checker): Instant client-side tool returning the invoice title, VAT treatment, legal notice text, GBP equivalent rules, and mandatory fields.
+- [Shopify Invoice App Cost Calculator](https://hillmade.uk/tools/shopify-invoice-app-cost-calculator): Interactive 2026 cost calculator comparing FlatRate VAT Invoices, Order Printer Pro, Sufio, Vify, and Fordeer across 10 to 10,000 monthly orders.
+
+## Practical Guides
 - [Shopify Legacy Order Printer Sunset Migration Guide](https://hillmade.uk/guides/shopify-legacy-order-printer-migration): Step-by-step migration guide ahead of the January 6, 2027 legacy Order Printer retirement.
 - [UK & EU VAT Invoice Requirements for Shopify](https://hillmade.uk/guides/shopify-uk-eu-vat-invoice-requirements): Plain-English guide covering HMRC mandatory fields, multi-rate VAT, post-Brexit exports, intra-EU/NI (XI) B2B Reverse Charge, and credit notes.
+- [Shopify Credit Notes & Refund VAT Guide (UK & EU)](https://hillmade.uk/guides/shopify-credit-notes-refunds-uk-eu): HMRC VAT Notice 700 and EU credit note rules for partial and full Shopify refunds using atomic sequential CN-1001 numbering.
+- [How to Bulk Download VAT Invoices & Export CSVs from Shopify](https://hillmade.uk/guides/shopify-bulk-download-vat-invoices): Quarter-end ZIP archives, Excel-safe UTF-8 BOM RFC-4180 VAT Summary CSV exports, and avoiding conflicting invoice sequences.
+- [Shopify EU B2B Reverse Charge & Northern Ireland (XI) VAT Invoices](https://hillmade.uk/guides/shopify-b2b-eu-reverse-charge-invoices): Statutory wording and key limitation that native Shopify Tax VIES checkout validation on standard plans works only for EU-fulfilled stores, not UK-fulfilled stores.
 
 ## Honest Comparisons
 - [Order Printer Pro Alternative](https://hillmade.uk/compare/order-printer-pro-alternative): Side-by-side comparison of flat unlimited pricing vs order-tier pricing and zero-code vs Liquid templates.
 - [Sufio Alternative](https://hillmade.uk/compare/sufio-alternative): Transparent comparison including where Sufio fits better (such as Peppol e-invoicing) vs FlatRate VAT Invoices' $9/month flat unlimited simplicity.
+- [Shopify Native VAT Invoices Alternative](https://hillmade.uk/compare/shopify-native-vat-invoices): Where Shopify's built-in VAT invoices fall short (no bulk ZIP, no partial-refund credit notes, no custom prefixes, no GBP VAT equivalent) and when native is enough.
+- [Vify Alternative](https://hillmade.uk/compare/vify-alternative): FlatRate vs Vify Order Printer PDF Invoice using verified 2026 tiers and honest tradeoffs.
+- [Fordeer Alternative](https://hillmade.uk/compare/fordeer-alternative): FlatRate vs Fordeer Invoice: Order Printer using verified 2026 tiers and honest tradeoffs.
 
 ## Studio & Policies
 - [About Hillmade](https://hillmade.uk/about): UK founder studio profile and contact (`jonathan.hill@hillmade.uk`).
@@ -21,8 +31,8 @@
 - [Privacy Policy](https://hillmade.uk/privacy): Zero customer PII stored at rest; buyer data fetched live read-only in memory only to render PDFs.
 
 ## Key Facts
-- Pricing: $9 USD/month or $89 USD/year (2 months free), 14-day free trial, unlimited orders, zero automatic order-tier upgrades.
+- Pricing: $9 USD/month or $89 USD/year (2 months free), 14-day free trial, unlimited orders, zero automatic order-tier upgrades. ("FlatRate" refers to software pricing, not HMRC's Flat Rate VAT Scheme.)
 - Languages: English, German, French, Spanish, Italian, Dutch with bundled Noto Sans Unicode TTF fonts (Polish, Czech, Romanian, Turkish, Greek, Nordic, Cyrillic).
 - Privacy: Zero customer names, addresses, emails, or phone numbers stored at rest.
-- Honest v1.0 limits: No direct SMTP PDF email attachments (uses signed App Proxy download links) and no Peppol/ZUGFeRD e-invoicing in v1.0.
+- Honest v1.0 limits: No direct SMTP PDF email attachments (uses signed App Proxy download links), no Peppol/ZUGFeRD XML e-invoicing, and no live Xero/FreeAgent/QuickBooks API sync in v1.0.
 - Full reference: [llms-full.txt](https://hillmade.uk/llms-full.txt)

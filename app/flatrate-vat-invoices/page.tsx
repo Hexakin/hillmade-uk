@@ -203,16 +203,16 @@ export default function FlatRateVatInvoicesPage() {
         <section className="hm-section" id="samples">
           <div className="hm-container">
             <div className="hm-section-head">
-              <span className="hm-eyebrow">Real PDF Samples</span>
-              <h2 className="hm-h2">Download real HMRC &amp; EU sample PDFs</h2>
+              <span className="hm-eyebrow">Real PDF &amp; CSV Samples</span>
+              <h2 className="hm-h2">Download real HMRC &amp; EU sample PDFs and VAT CSV</h2>
               <p className="hm-body">
                 {APP_STORE_IS_LIVE
                   ? "Inspect real output generated directly by FlatRate VAT Invoices before starting your 14-day free trial."
-                  : "Currently in Shopify App Store review — 1-click install goes live once approved. Download real sample PDFs below or email for a sample VAT summary CSV."}
+                  : "Currently in Shopify App Store review — 1-click install goes live once approved. Download real sample PDFs and the 17-column VAT Summary CSV below."}
               </p>
             </div>
 
-            <div className="hm-grid-3">
+            <div className="hm-grid-4">
               <article className="hm-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14 }}>
                 <div>
                   <h3 className="hm-h3">UK Multi-Rate VAT Invoice</h3>
@@ -263,15 +263,37 @@ export default function FlatRateVatInvoicesPage() {
                   Open Credit Note PDF ↗
                 </a>
               </article>
+
+              <article className="hm-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 14 }}>
+                <div>
+                  <h3 className="hm-h3">Sample VAT Summary CSV</h3>
+                  <p className="hm-body hm-muted">
+                    17-column Excel-safe CSV (UTF-8 BOM, RFC-4180) covering UK multi-rate, GB→EU export, Reverse Charge, and refunds.
+                  </p>
+                </div>
+                <a
+                  href="/samples/flatrate-vat-invoices/sample-vat-summary.csv"
+                  download="sample-vat-summary.csv"
+                  className="hm-btn hm-btn-secondary hm-btn-sm"
+                >
+                  Download Sample CSV ↓
+                </a>
+              </article>
             </div>
 
             <div className="hm-btn-row" style={{ marginTop: 22 }}>
               <a
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("FlatRate VAT Invoices - Sample CSV & Launch Notice")}`}
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("FlatRate VAT Invoices - Launch Notice")}`}
                 className="hm-btn hm-btn-primary"
               >
-                Email Jonathan for a sample CSV &amp; launch ping
+                Email Jonathan for launch ping
               </a>
+              <Link href="/for-accountants" className="hm-btn hm-btn-secondary">
+                For Bookkeepers &amp; Accountants
+              </Link>
+              <Link href="/tools/shopify-invoice-app-cost-calculator" className="hm-btn hm-btn-secondary">
+                Compare App Costs
+              </Link>
               <Link href="/tools/vat-invoice-checker" className="hm-btn hm-btn-secondary">
                 Try Free VAT Rule Checker
               </Link>
