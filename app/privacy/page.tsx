@@ -152,12 +152,13 @@ export default function PrivacyPage() {
                 Pricing billing.
               </li>
               <li>
-                <strong>Cloud application host</strong> — Stateless Node.js runtime hosting for
+                <strong>Railway (EU — europe-west4)</strong> — Stateless Node.js runtime hosting for
                 PDF generation and API routes.
               </li>
               <li>
-                <strong>Managed PostgreSQL provider</strong> — Encrypted database storage for
-                OAuth sessions, merchant settings, and numbering records.
+                <strong>Railway Managed PostgreSQL (EU — europe-west4)</strong> — Managed database
+                storage (encrypted at rest and in transit) for OAuth sessions, merchant settings,
+                and numbering records.
               </li>
             </ul>
 
